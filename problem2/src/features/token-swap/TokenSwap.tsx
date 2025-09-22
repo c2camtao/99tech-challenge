@@ -40,7 +40,13 @@ const SwapForm: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (!fromToken || !toToken || !fromAmount) {
+    if (
+      !fromToken ||
+      !toToken ||
+      !fromAmount ||
+      isNaN(Number(fromAmount)) ||
+      Number(fromAmount) <= 0
+    ) {
       setEstimatedTo(0);
       return;
     }
@@ -115,7 +121,7 @@ const SwapForm: React.FC = () => {
 
       <Button
         className="w-full cursor-pointer"
-        disabled={!fromAmount || !fromToken || !toToken || loading}
+        disabled={estimatedTo <= 0 || loading}
         onClick={handleSwap}
       >
         {loading ? 'Swapping...' : 'Swap'}
